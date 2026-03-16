@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GAMER OF THE NORTH</title>
+    <title>TTX SPORTS OS</title>
     <style>
         :root {
-            --bg-dark: #0a1a0f;
-            --sidebar-bg: rgba(10, 35, 18, 0.8);
-            --accent-green: #4ade80;
-            --text-main: #f0fdf4;
-            --text-dim: #86efac;
+            --bg-light: #f0f4ff;
+            --sidebar-bg: #1a3fc4;
+            --accent-blue: #1a3fc4;
+            --accent-light: #4169e1;
+            --text-main: #1e293b;
+            --text-dim: #64748b;
+            --panel-bg: #f8faff;
+            --border: rgba(26, 63, 196, 0.2);
         }
 
         body {
             margin: 0; padding: 0; height: 100vh;
-            background-color: var(--bg-dark);
+            background-color: var(--bg-light);
             background-image:
-                linear-gradient(rgba(74, 222, 128, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(74, 222, 128, 0.04) 1px, transparent 1px);
+                linear-gradient(rgba(26, 63, 196, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 63, 196, 0.04) 1px, transparent 1px);
             background-size: 30px 30px;
             font-family: 'Inter', sans-serif; color: var(--text-main);
             overflow: hidden;
@@ -29,27 +32,26 @@
         .sidebar {
             width: 240px; flex-shrink: 0;
             background: var(--sidebar-bg);
-            border-right: 1px solid rgba(74, 222, 128, 0.15);
+            border-right: none;
             padding: 20px; display: flex; flex-direction: column;
-            backdrop-filter: blur(12px);
         }
 
-        .logo { font-weight: 800; margin-bottom: 30px; font-size: 1.1rem; text-transform: uppercase; }
-        .logo span { color: var(--accent-green); }
+        .logo { font-weight: 800; margin-bottom: 30px; font-size: 1.1rem; text-transform: uppercase; color: white; }
+        .logo span { color: #93c5fd; }
 
         .nav-btn {
             display: block; width: 100%; padding: 10px;
             background: transparent; border: none;
-            color: var(--text-dim); text-align: left;
+            color: rgba(255,255,255,0.7); text-align: left;
             cursor: pointer; border-radius: 6px; margin-bottom: 5px;
             font-size: 0.9rem;
         }
 
-        .nav-btn:hover { background: rgba(74, 222, 128, 0.1); color: var(--text-main); }
+        .nav-btn:hover { background: rgba(255,255,255,0.15); color: white; }
 
         .home-btn {
-            background: var(--accent-green) !important;
-            color: #0a1a0f !important;
+            background: white !important;
+            color: var(--accent-blue) !important;
             font-weight: bold;
             margin-bottom: 25px;
         }
@@ -70,26 +72,26 @@
 
         .notes-panel {
             flex: 1;
-            background: rgba(5, 25, 12, 0.9);
-            border-left: 1px solid rgba(74, 222, 128, 0.15);
+            background: var(--panel-bg);
+            border-left: 1px solid var(--border);
             padding: 20px; display: flex; flex-direction: column;
             overflow: hidden;
         }
 
         #note-area {
-            flex-grow: 1; background: rgba(0,0,0,0.3);
-            border: 1px solid #1a3d2b; border-radius: 8px;
+            flex-grow: 1; background: white;
+            border: 1px solid var(--border); border-radius: 8px;
             color: var(--text-main); padding: 15px; resize: none; margin-top: 10px;
             font-family: inherit;
         }
 
         #csv-container {
             flex-grow: 1; overflow: auto; margin-top: 10px;
-            background: rgba(0,0,0,0.3); border: 1px solid #1a3d2b; border-radius: 8px;
+            background: white; border: 1px solid var(--border); border-radius: 8px;
         }
 
         #csv-table { width: 100%; border-collapse: collapse; color: var(--text-main); font-size: 0.8rem; }
-        #csv-table td { border: 1px solid #1a3d2b; padding: 8px; outline: none; }
+        #csv-table td { border: 1px solid var(--border); padding: 8px; outline: none; }
 
         .btn-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 15px; }
 
@@ -99,38 +101,38 @@
             font-size: 0.8rem;
         }
 
-        .export-btn { background: #f59e0b; }
-        .import-btn { background: #818cf8; }
+        .export-btn { background: var(--accent-blue); }
+        .import-btn { background: #6366f1; }
         .reset-btn { background: #ef4444; }
 
         .section-label {
-            font-size: 0.7rem; color: var(--accent-green);
+            font-size: 0.7rem; color: rgba(255,255,255,0.5);
             margin: 15px 0 10px 5px; font-weight: bold; letter-spacing: 1px;
         }
 
         /* Dice Roller Panel */
         .dice-panel {
             height: 220px; flex-shrink: 0;
-            background: rgba(5, 25, 12, 0.9);
-            border-left: 1px solid rgba(74, 222, 128, 0.15);
-            border-top: 1px solid rgba(74, 222, 128, 0.15);
+            background: var(--panel-bg);
+            border-left: 1px solid var(--border);
+            border-top: 1px solid var(--border);
             padding: 15px; display: flex; flex-direction: column;
         }
 
         .dice-panel h3 {
             margin: 0 0 10px 0; font-size: 0.8rem;
-            color: var(--accent-green); letter-spacing: 1px;
+            color: var(--accent-blue); letter-spacing: 1px;
         }
 
         #dice-output {
             flex-grow: 1; overflow-y: auto;
-            background: rgba(0,0,0,0.3); border: 1px solid #1a3d2b;
+            background: white; border: 1px solid var(--border);
             border-radius: 8px; padding: 8px; margin-bottom: 10px;
             font-size: 0.78rem; font-family: monospace;
         }
 
         #dice-output p {
-            margin: 2px 0; color: var(--accent-green);
+            margin: 2px 0; color: var(--accent-blue);
         }
 
         #dice-output p.error { color: #ef4444; }
@@ -140,33 +142,33 @@
         }
 
         #dice-input {
-            flex-grow: 1; background: rgba(0,0,0,0.3);
-            border: 1px solid #1a3d2b; border-radius: 6px;
+            flex-grow: 1; background: white;
+            border: 1px solid var(--border); border-radius: 6px;
             color: var(--text-main); padding: 8px;
             font-family: monospace; font-size: 0.85rem;
         }
 
-        #dice-input::placeholder { color: #1a3d2b; }
+        #dice-input::placeholder { color: #cbd5e1; }
 
         .roll-btn {
-            padding: 8px 14px; background: var(--accent-green);
+            padding: 8px 14px; background: var(--accent-blue);
             border: none; border-radius: 6px;
-            color: #0a1a0f; font-weight: bold; cursor: pointer;
+            color: white; font-weight: bold; cursor: pointer;
             font-size: 0.85rem;
         }
 
-        .roll-btn:hover { background: #86efac; }
+        .roll-btn:hover { background: var(--accent-light); }
     </style>
 </head>
 <body>
 
     <div class="os-container">
         <aside class="sidebar">
-            <div class="logo">GAMER OF THE <span>NORTH</span></div>
+            <div class="logo">TTX <span>SPORTS</span> OS</div>
             <button class="nav-btn home-btn" onclick="loadApp('dashboard.html')">🏠 HOME DASHBOARD</button>
             <nav id="menu">
                 <div class="section-label">CONTROLS</div>
-                <button class="nav-btn" style="border: 1px solid var(--accent-green);" onclick="toggleNotes()">↔️ Toggle Notes Panel</button>
+                <button class="nav-btn" style="border: 1px solid rgba(255,255,255,0.3);" onclick="toggleNotes()">↔️ Toggle Notes Panel</button>
                 <div class="section-label" id="tools-header">TOOLS</div>
             </nav>
         </aside>
@@ -178,8 +180,8 @@
         <div class="right-column" id="right-column">
             <aside class="notes-panel" id="notes-panel">
                 <div style="display: flex; justify-content: space-between; align-items: center; min-width: 280px;">
-                    <h3 style="margin: 0; font-size: 0.8rem;">DATA & NOTES</h3>
-                    <select id="view-type" onchange="toggleView()" style="background: #1a3d2b; color: var(--text-main); border: none; border-radius: 4px; font-size: 0.7rem; padding: 4px;">
+                    <h3 style="margin: 0; font-size: 0.8rem; color: var(--text-main);">DATA & NOTES</h3>
+                    <select id="view-type" onchange="toggleView()" style="background: white; color: var(--text-main); border: 1px solid var(--border); border-radius: 4px; font-size: 0.7rem; padding: 4px;">
                         <option value="txt">TXT Mode</option>
                         <option value="csv">CSV Mode</option>
                     </select>
@@ -209,7 +211,7 @@
         // --- 1. CONFIGURATION ---
         const GITHUB_CONFIG = {
             username: 'Latecreator',
-            repo: 'gamer-of-the-north',
+            repo: 'ttxsports',
             folder: 'tools'
         };
 
@@ -291,7 +293,7 @@
                 document.getElementById('note-area').value;
             const blob = new Blob([content], { type: 'text/plain' });
             const anchor = document.createElement('a');
-            anchor.download = `gamer-of-the-north-data.${view === 'csv' ? 'csv' : 'txt'}`;
+            anchor.download = `ttxsports-data.${view === 'csv' ? 'csv' : 'txt'}`;
             anchor.href = window.URL.createObjectURL(blob);
             anchor.click();
         }
@@ -300,14 +302,14 @@
             if (confirm("Clear all data?")) {
                 document.getElementById('note-area').value = "";
                 document.getElementById('csv-table').innerHTML = "";
-                localStorage.removeItem('mb_notes');
+                localStorage.removeItem('ttx_notes');
             }
         }
 
         // --- 5. PERSISTENCE ---
         const noteArea = document.getElementById('note-area');
-        noteArea.value = localStorage.getItem('mb_notes') || "";
-        noteArea.addEventListener('input', () => localStorage.setItem('mb_notes', noteArea.value));
+        noteArea.value = localStorage.getItem('ttx_notes') || "";
+        noteArea.addEventListener('input', () => localStorage.setItem('ttx_notes', noteArea.value));
 
         // --- 6. DICE ROLLER ---
         const DICE_REGEX = /^(\d+)d(\d+)([+-]\d+)?$/i;
@@ -324,12 +326,11 @@
             const advDisMatch = notation.match(ADV_DIS_REGEX);
 
             if (advDisMatch) {
-                // Handle Advantage/Disadvantage (adv20, dis10)
                 const mode = advDisMatch[1];
                 const sides = parseInt(advDisMatch[2]);
                 const roll1 = Math.floor(Math.random() * sides) + 1;
                 const roll2 = Math.floor(Math.random() * sides) + 1;
-                
+
                 let finalResult;
                 if (mode === 'adv') {
                     finalResult = Math.max(roll1, roll2);
@@ -339,7 +340,6 @@
                     p.textContent = `> ${notation.toUpperCase()} → [${roll1}, ${roll2}] Min = ${finalResult}`;
                 }
             } else if (standardMatch) {
-                // Handle Standard Rolls (2d6+2)
                 const count = parseInt(standardMatch[1]);
                 const sides = parseInt(standardMatch[2]);
                 const mod = standardMatch[3] ? parseInt(standardMatch[3]) : 0;
@@ -355,7 +355,6 @@
 
             output.appendChild(p);
 
-            // Trim log to max entries
             while (output.children.length > MAX_LOG) {
                 output.removeChild(output.firstChild);
             }
